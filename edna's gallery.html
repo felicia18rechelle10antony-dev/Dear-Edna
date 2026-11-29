@@ -1,0 +1,688 @@
+<html>
+<head>
+    <title>Edna's Biodata</title>
+    <link rel="icon" type="image/png" href="corgi.png">
+    <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+
+  
+    <header>
+        <h1> ⋆.𐙚 ̊Edna's Personal Website ⋆.𐙚 ̊ </h1>
+        <p>Welcome to Edna's little world!</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="edna's biodata.html">Biodata</a>
+        <a href="edna's family.html">Family</a>
+        <a href="edna's education.html">Education</a>
+        <a href="edna's friends.html">Friends</a>
+        <a href="edna's favourites.html">Favourite Food & Place</a>
+        <a href="edna's gallery.html">Gallery</a>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="home-content">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            background-color: #F0F6FF;
+        }
+
+        .gallery-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .gallery-intro {
+            text-align: center;
+            background-color: #DCEBFA;
+            padding: 35px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            color: #183B5B;
+        }
+
+        .gallery-intro h2 {
+            margin-bottom: 15px;
+        }
+
+        .gallery-intro p {
+            line-height: 1.8;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .filter-buttons button {
+            background-color: #C6DDF7;
+            color: #183B5B;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .filter-buttons button:hover,
+        .filter-buttons button.active {
+            background-color: #24496A;
+            color: white;
+        }
+
+        .gallery-section {
+            margin: 45px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #183B5B;
+            margin-bottom: 8px;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #456781;
+            margin-bottom: 25px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .gallery-card {
+            background-color: white;
+            border: 1px solid #C6DDF7;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(38, 59, 85, 0.08);
+            transition: 0.3s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+
+        .gallery-caption {
+            text-align: center;
+            padding: 15px;
+            color: #183B5B;
+        }
+
+        .gallery-caption p {
+            margin: 0;
+        }
+
+        .gallery-ending {
+            text-align: center;
+            color: #456781;
+            margin: 50px 0 30px;
+            font-style: italic;
+        }
+
+        /* Slideshow */
+
+        .slideshow {
+            max-width: 600px;
+            margin: 50px auto;
+            text-align: center;
+            background-color: #DCEBFA;
+            padding: 25px;
+            border-radius: 20px;
+        }
+
+        .slideshow h2 {
+            color: #183B5B;
+            margin-bottom: 20px;
+        }
+
+        .slideshow img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .slide-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 18px;
+        }
+
+        .slide-controls button {
+            background-color: #24496A;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .slide-controls button:hover {
+            background-color: #456781;
+        }
+
+        #slideCounter {
+            color: #183B5B;
+        }
+
+        /* Lightbox */
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 25, 40, 0.92);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .lightbox-content {
+            max-width: 850px;
+            width: 100%;
+            text-align: center;
+            color: white;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: 15px;
+            object-fit: contain;
+        }
+
+        .lightbox-content p {
+            margin-top: 15px;
+        }
+
+        .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            font-size: 35px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .lightbox-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .lightbox-controls button {
+            background-color: #DCEBFA;
+            color: #183B5B;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 650px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .gallery-card img {
+                height: 250px;
+            }
+
+            .slideshow img {
+                height: 250px;
+            }
+
+            .gallery-intro {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+   
+    <main class="gallery-container">
+
+        <!-- ALL MEMORIES INTRODUCTION -->
+        <section class="gallery-intro" id="all-memories">
+            <h2>All Memories ♡</h2>
+
+            <p>
+                Welcome to her little memory collection! This page
+                holds some of her favourite moments with herself,
+                her friends and her family. Each picture captures
+                a special memory that she will always treasure.
+            </p>
+
+            <p>
+                Every picture tells a story and these are some of her. 𐙚
+            </p>
+        </section>
+
+        <!-- CATEGORY FILTER BUTTONS -->
+        <div class="filter-buttons">
+            <button class="active" onclick="filterGallery('all', this)">
+                All Memories
+            </button>
+
+            <button onclick="filterGallery('myself', this)">
+                Me, Myself & I
+            </button>
+
+            <button onclick="filterGallery('school', this)">
+                High School
+            </button>
+
+            <button onclick="filterGallery('uni', this)">
+                University
+            </button>
+
+            <button onclick="filterGallery('family', this)">
+                Family
+            </button>
+        </div>
+
+        <!-- EDNA SECTION -->
+        <section class="gallery-section" data-section="myself">
+            <h2 class="section-title">Me, Myself & I 𐙚</h2>
+
+            <p class="section-description">
+                A few little moments of herself.
+            </p>
+
+            <div class="gallery-grid">
+
+                <div class="gallery-card" data-category="myself">
+                    <img src="myself1.jpg"
+                         alt="Edna's solo picture"
+                         onclick="openLightbox(0)">
+
+                    <div class="gallery-caption">
+                        <p>Just Me ♡</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card" data-category="myself">
+                    <img src="myself2.jpg"
+                         alt="Edna's solo picture"
+                         onclick="openLightbox(1)">
+
+                    <div class="gallery-caption">
+                        <p>Another Little Moment 𐙚</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- HIGH SCHOOL FRIENDS SECTION -->
+        <section class="gallery-section" data-section="school">
+            <h2 class="section-title">High School Memories ♡</h2>
+
+            <p class="section-description">
+                Special moments with her secondary school friends.
+            </p>
+
+            <div class="gallery-grid">
+
+                <div class="gallery-card" data-category="school">
+                    <img src="school1.jpg"
+                         alt="Edna with secondary school friends"
+                         onclick="openLightbox(2)">
+
+                    <div class="gallery-caption">
+                        <p>School Days Together ♡</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card" data-category="school">
+                    <img src="school2.jpeg"
+                         alt="Edna with secondary school friends"
+                         onclick="openLightbox(3)">
+
+                    <div class="gallery-caption">
+                        <p>Memories to Remember 𐙚</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- UNIVERSITY FRIENDS SECTION -->
+        <section class="gallery-section" data-section="uni">
+            <h2 class="section-title">University Memories ♡</h2>
+
+            <p class="section-description">
+                Creating new memories with her university friends.
+            </p>
+
+            <div class="gallery-grid">
+
+                <div class="gallery-card" data-category="uni">
+                    <img src="uni1.jpeg"
+                         alt="Edna with university friends"
+                         onclick="openLightbox(4)">
+
+                    <div class="gallery-caption">
+                        <p>University Life ♡</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card" data-category="uni">
+                    <img src="uni2.jpeg"
+                         alt="Edna with university friends"
+                         onclick="openLightbox(5)">
+
+                    <div class="gallery-caption">
+                        <p>Good Times Together 𐙚</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FAMILY SECTION -->
+        <section class="gallery-section" data-section="family">
+            <h2 class="section-title">Family Memories ♡</h2>
+
+            <p class="section-description">
+                Her favourite people and her forever home.
+            </p>
+
+            <div class="gallery-grid">
+
+                <div class="gallery-card" data-category="family">
+                    <img src="family1.jpeg"
+                         alt="Edna with her family"
+                         onclick="openLightbox(6)">
+
+                    <div class="gallery-caption">
+                        <p>Her Favourite People ♡</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card" data-category="family">
+                    <img src="family2.jpeg"
+                         alt="Edna with her family"
+                         onclick="openLightbox(7)">
+
+                    <div class="gallery-caption">
+                        <p>Forever Grateful 𐙚</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SLIDESHOW -->
+        <section class="slideshow">
+            <h2>Little Moments Slideshow ♡</h2>
+
+            <img id="slideImage" src="myself1.jpg"
+                 alt="Gallery slideshow">
+
+            <div class="slide-controls">
+                <button onclick="changeSlide(-1)">Previous</button>
+
+                <span id="slideCounter">1 / 8</span>
+
+                <button onclick="changeSlide(1)">Next</button>
+            </div>
+        </section>
+
+        <div class="gallery-ending">
+            <p>
+                "Collecting moments, not things." ♡
+            </p>
+            <p>Thank you for visiting her little gallery! 𐙚</p>
+        </div>
+
+    </main>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+
+        <span class="close-lightbox" onclick="closeLightbox()">
+            &times;
+        </span>
+
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="Enlarged gallery picture">
+
+            <p id="lightboxCaption"></p>
+
+            <div class="lightbox-controls">
+                <button onclick="changeLightboxImage(-1)">
+                    Previous
+                </button>
+
+                <button onclick="changeLightboxImage(1)">
+                    Next
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Made by Felicia 𖹭</p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // Gallery image information
+        const slides = [
+            {
+                image: "myself1.jpg",
+                title: "Just Me ♡"
+            },
+            {
+                image: "myself2.jpg",
+                title: "Another Little Moment 𐙚"
+            },
+            {
+                image: "school1.jpg",
+                title: "School Days Together ♡"
+            },
+            {
+                image: "school2.jpeg",
+                title: "Memories to Remember 𐙚"
+            },
+            {
+                image: "uni1.jpeg",
+                title: "University Life ♡"
+            },
+            {
+                image: "uni2.jpeg",
+                title: "Good Times Together 𐙚"
+            },
+            {
+                image: "family1.jpeg",
+                title: "My Favourite People ♡"
+            },
+            {
+                image: "family2.jpeg",
+                title: "Forever Grateful 𐙚"
+            }
+        ];
+
+
+        // Filter gallery by category
+        function filterGallery(category, button) {
+
+            const sections = document.querySelectorAll(".gallery-section");
+            const buttons = document.querySelectorAll(".filter-buttons button");
+            const intro = document.querySelector(".gallery-intro");
+            const slideshow = document.querySelector(".slideshow");
+
+            // Remove active style from all buttons
+            buttons.forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            // Add active style to selected button
+            button.classList.add("active");
+
+            // Show or hide the introduction
+            if (category === "all") {
+                intro.style.display = "block";
+                slideshow.style.display = "block";
+            } else {
+                intro.style.display = "none";
+                slideshow.style.display = "none";
+            }
+
+            // Show selected gallery section
+            sections.forEach(section => {
+
+                if (category === "all" ||
+                    section.dataset.section === category) {
+
+                    section.style.display = "block";
+
+                } else {
+
+                    section.style.display = "none";
+
+                }
+
+            });
+        }
+
+
+        // Slideshow starting position
+        let currentSlide = 0;
+
+
+        // Change slideshow image
+        function changeSlide(direction) {
+
+            currentSlide += direction;
+
+            // Return to the last image if going backwards
+            if (currentSlide < 0) {
+                currentSlide = slides.length - 1;
+            }
+
+            // Return to the first image if going forwards
+            if (currentSlide >= slides.length) {
+                currentSlide = 0;
+            }
+
+            // Update image and counter
+            document.getElementById("slideImage").src =
+                slides[currentSlide].image;
+
+            document.getElementById("slideCounter").textContent =
+                (currentSlide + 1) + " / " + slides.length;
+        }
+
+
+        // Open lightbox
+        let lightboxIndex = 0;
+
+        function openLightbox(index) {
+
+            lightboxIndex = index;
+
+            updateLightbox();
+
+            document.getElementById("lightbox").style.display = "flex";
+        }
+
+
+        // Update lightbox image and caption
+        function updateLightbox() {
+
+            document.getElementById("lightboxImage").src =
+                slides[lightboxIndex].image;
+
+            document.getElementById("lightboxCaption").textContent =
+                slides[lightboxIndex].title;
+        }
+
+
+        // Change lightbox image
+        function changeLightboxImage(direction) {
+
+            lightboxIndex += direction;
+
+            if (lightboxIndex < 0) {
+                lightboxIndex = slides.length - 1;
+            }
+
+            if (lightboxIndex >= slides.length) {
+                lightboxIndex = 0;
+            }
+
+            updateLightbox();
+        }
+
+
+        // Close lightbox
+        function closeLightbox() {
+
+            document.getElementById("lightbox").style.display = "none";
+        }
+
+
+        // Close lightbox when clicking outside the picture
+        document.getElementById("lightbox").addEventListener("click", function(event) {
+
+            if (event.target === this) {
+                closeLightbox();
+            }
+
+        });
+
+
+        // Close lightbox using Escape key
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+                closeLightbox();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
