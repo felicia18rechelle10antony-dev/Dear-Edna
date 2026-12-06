@@ -1,0 +1,258 @@
+
+/* GENERAL SETTINGS */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #B0E0E6; /* Powder Blue */
+    color: #243B53; /* Deep Blue Font */
+}
+
+/* HEADER */
+header {
+    background-color: #DCEEFF; /* Light Powder Blue */
+    color: #183B5B; /* Navy Blue */
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    margin: 0 0 10px;
+    font-size: 32px;
+}
+
+header p {
+    margin: 0;
+    font-size: 16px;
+    color: #456781;
+}
+
+/* NAVIGATION BAR */
+nav {
+    background-color: #B0E0E6;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    min-height: auto;
+    padding: 15px;
+    gap: 8px;
+    float: none;
+}
+
+nav a {
+    display: block;
+    background-color: #FFFFFF;
+    color: #24496A;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: #7FB9D3;
+    color: #FFFFFF;
+}
+
+/* MAIN CONTENT */
+.home-content {
+    margin: 30px;
+    padding: 35px;
+    background-color: #FFFFFF;
+    color: #34495E;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #7FAFC4;
+    line-height: 1.8;
+    min-height: 300px;
+}
+
+.home-content h2,
+.home-content h3 {
+    color: #285B7A;
+}
+
+/* HOME PAGE SECTIONS */
+.home-intro,
+.home-about,
+.home-explore {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.home-intro h2,
+.home-about h2,
+.home-explore h2 {
+    color: #24496A;
+    margin-bottom: 15px;
+}
+
+.home-intro p,
+.home-about p,
+.home-explore p {
+    line-height: 1.8;
+    color: #456781;
+}
+
+/* EXPLORE WEBSITE LINKS */
+.home-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.home-links a {
+    display: inline-block;
+    background-color: #C6DDF7;
+    color: #183B5B;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.home-links a:hover {
+    background-color: #24496A;
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* BIODATA PROFILE */
+.biodata-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    margin: 30px auto;
+    flex-wrap: wrap;
+}
+
+.profile-picture img {
+    width: 230px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 5px solid #C6DDF7;
+}
+
+.profile-details {
+    text-align: left;
+    background-color: #F0F6FF;
+    padding: 25px;
+    border-radius: 18px;
+    min-width: 250px;
+}
+
+.profile-details h3 {
+    color: #183B5B;
+    margin-bottom: 15px;
+}
+
+.profile-details p {
+    color: #456781;
+    margin: 10px 0;
+}
+
+/* FAVOURITE MUSIC SECTION */
+.music-section {
+    margin-top: 35px;
+    padding: 25px;
+    background-color: #DCEEFF;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.music-section h3 {
+    color: #183B5B;
+    margin-bottom: 10px;
+}
+
+.music-section p {
+    color: #456781;
+    margin-bottom: 20px;
+}
+
+.spotify-player {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.spotify-player iframe {
+    width: 100%;
+    height: 152px;
+    border: none;
+    border-radius: 12px;
+}
+
+/* FOOTER */
+footer {
+    background-color: #DCEEFF;
+    color: #456781;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav {
+        gap: 6px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 10px 12px;
+    }
+
+    .home-content {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    .biodata-profile {
+        flex-direction: column;
+    }
+
+    .profile-picture img {
+        max-width: 100%;
+    }
+
+    .profile-details {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .home-links {
+        flex-direction: column;
+    }
+
+    .home-links a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .music-section {
+        padding: 18px;
+    }
+}
+
